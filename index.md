@@ -140,6 +140,30 @@ Questa breve guida è stata scritta senza l’uso di intelligenza artificiale, l
     }, 6000);
   }
 </script>
+<div id="reading-bar"></div>
+
+<style>
+  #reading-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg, #00f2fe, #4facfe, #a855f7);
+    box-shadow: 0 0 10px #4facfe, 0 0 20px #a855f7;
+    z-index: 100000;
+    transition: width 0.08s ease-out;
+  }
+</style>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('reading-bar').style.width = scrollPercent + '%';
+  });
+</script>
 
 
   
