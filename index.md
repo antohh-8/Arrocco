@@ -74,3 +74,60 @@ Questa breve guida è stata scritta senza l’uso di intelligenza artificiale, l
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
   }
 </script>
+<canvas id="chess-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999;"></canvas>
+
+<script>
+  let chessKeys = '';
+  window.addEventListener('keydown', (e) => {
+    if (e.key.length === 1) {
+      chessKeys = (chessKeys + e.key.toLowerCase()).slice(-10);
+      if (chessKeys.endsWith('scacchi')) {
+        startChessRain();
+        chessKeys = '';
+      }
+    }
+  });
+
+  function startChessRain() {
+    const c = document.getElementById('chess-canvas');
+    const ctx = c.getContext('2d');
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+
+    const piecesList = ['♟', '♟', '♟', '♞', '♝', '♜', '♛', '♚'];
+    const items = Array.from({ length: 70 }, () => ({
+      char: piecesList[Math.floor(Math.random() * piecesList.length)],
+      x: Math.random() * c.width,
+      y: Math.random() * -c.height,
+      size: Math.random() * 24 + 22,
+      speed: Math.random() * 4 + 2.5,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.08
+    }));
+
+    const interval = setInterval(() => {
+      ctx.clearRect(0, 0, c.width, c.height);
+      const isDark = document.body.classList.contains('dark-mode');
+      ctx.fillStyle = isDark ? '#ffffff' : '#191919';
+
+      items.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.font = `${p.size}px serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.char, 0, 0);
+        ctx.restore();
+
+        p.y += p.speed;
+        p.angle += p.spin;
+      });
+    }, 20);
+
+    setTimeout(() => {
+      clearInterval(interval);
+      ctx.clearRect(0, 0, c.width, c.height);
+    }, 6000);
+  }
+</script>
