@@ -164,6 +164,24 @@ Questa breve guida è stata scritta senza l’uso di intelligenza artificiale, l
     document.getElementById('reading-bar').style.width = scrollPercent + '%';
   });
 </script>
+<div id="spotify-box" style="display:none;position:fixed;bottom:20px;right:20px;z-index:100000;width:300px;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.45);background:#121212;">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:#191919;color:#1DB954;font-family:sans-serif;font-size:12px;font-weight:bold;">
+    <span>🎵 Vibe nascosta</span>
+    <button onclick="document.getElementById('spotify-box').style.display='none'" style="background:none;border:none;color:#fff;cursor:pointer;font-size:14px;">✕</button>
+  </div>
+  <iframe style="border-radius:0 0 12px 12px;display:block;" src="https://spotify.com" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</div>
+
+<script>
+  window.addEventListener('keydown', (e) => {
+    // Si apre/chiude premendo Alt + S (oppure Ctrl + Shift + S)
+    if ((e.altKey && e.key.toLowerCase() === 's') || (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 's')) {
+      e.preventDefault();
+      const box = document.getElementById('spotify-box');
+      box.style.display = (box.style.display === 'none') ? 'block' : 'none';
+    }
+  });
+</script>
 
 
   
