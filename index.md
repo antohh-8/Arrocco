@@ -57,4 +57,20 @@ L’autore ha deciso di tenere privato il proprio nome, lo scrittore ha un ratin
 
 ## NOTA DALL’AUTORE
 
-Questa breve guida è stata scritta senza l’uso di intelligenza artificiale, le fonti storiche sono state trovate da wikipedia, come si può notare dai link ipertestuali nelle date
+Questa breve guida è stata scritta senza l’uso di intelligenza artificiale, le fonti storiche sono state trovate da wikipedia, come si può notare dai link ipertestuali nelle date 
+<button id="theme-toggle" onclick="toggleTheme()">🌙 Tema scuro</button>
+
+<script>
+  const btn = document.getElementById('theme-toggle');
+  if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+    btn.textContent = '☀️ Tema chiaro';
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    btn.textContent = isDark ? '☀️ Tema chiaro' : '🌙 Tema scuro';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  }
+</script>
