@@ -77,18 +77,26 @@ Questa breve guida è stata scritta senza l’uso di intelligenza artificiale, l
 <canvas id="chess-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999;"></canvas>
 
 <script>
-  let chessKeys = '';
-  window.addEventListener('keydown', (e) => {
-    if (e.key.length === 1) {
-      chessKeys = (chessKeys + e.key.toLowerCase()).slice(-10);
-      if (chessKeys.endsWith('scacchi')) {
-        startChessRain();
-        chessKeys = '';
-      }
+  // 1. Parte se qualcuno seleziona la parola "scacchi" nel testo
+  document.addEventListener('selectionchange', () => {
+    const selected = window.getSelection().toString().trim().toLowerCase();
+    if (selected === 'scacchi') {
+      startChessRain();
     }
   });
 
+  // 2. Parte anche se qualcuno fa triplo clic (o 3 tap veloci da telefono) ovunque nella pagina
+  window.addEventListener('click', (e) => {
+    if (e.detail === 3) {
+      startChessRain();
+    }
+  });
+
+  let isRaining = false;
   function startChessRain() {
+    if (isRaining) return;
+    isRaining = true;
+
     const c = document.getElementById('chess-canvas');
     const ctx = c.getContext('2d');
     c.width = window.innerWidth;
@@ -128,6 +136,10 @@ Questa breve guida è stata scritta senza l’uso di intelligenza artificiale, l
     setTimeout(() => {
       clearInterval(interval);
       ctx.clearRect(0, 0, c.width, c.height);
+      isRaining = false;
     }, 6000);
   }
 </script>
+
+
+  
